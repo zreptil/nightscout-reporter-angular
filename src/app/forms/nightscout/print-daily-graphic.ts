@@ -1267,9 +1267,16 @@ aber für einen Überblick über den Verlauf ist das ganz nützlich.`;
     }
     let endTime = new Date(0, 1, 1, 23, 59, 59, 999);
     if (lastEntry != null) {
-      endTime = Utils.addTimeSeconds(lastEntry.time(day.date), lastEntry.duration);
+      const temp = Utils.addTimeSeconds(lastEntry.time(day.date), lastEntry.duration);
+      if (Utils.isSameDay(temp, day.date)) {
+        endTime = temp;
+      }
     }
     targetValues.push({x: this.cm(this.glucX(endTime)), y: this.cm(lastTarget)});
+    // remove last vertical line if existing
+    while (targetValues.length > 1 && targetValues[targetValues.length - 1].x === targetValues[targetValues.length - 2].x) {
+      targetValues.pop();
+    }
     targetSections.push(targetValues);
     const limitLines: any = {
       relativePosition: {x: this.cm(xo), y: this.cm(yo)},
